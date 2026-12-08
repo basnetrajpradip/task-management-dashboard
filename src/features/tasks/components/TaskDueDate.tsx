@@ -22,7 +22,10 @@ export function TaskDueDate({ task, className }: TaskDueDateProps) {
         {formatDate(task.dueDate)}
       </span>
       {overdue ? (
-        <Badge variant="destructive" className="h-5">
+        <Badge
+          variant="outline"
+          className="h-5 border-red-200 bg-red-100 text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-200"
+        >
           Overdue
         </Badge>
       ) : null}
