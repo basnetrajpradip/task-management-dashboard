@@ -1,10 +1,11 @@
-import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useCallback, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { SearchXIcon } from 'lucide-react'
 import { EmptyState } from '@/components/common/EmptyState'
+import { useThrottledCallback } from '@/hooks/useThrottledCallback'
 import { cn } from '@/lib/utils'
 import { useDeleteTask } from '../api/tasks.mutations'
-import { tasksListQuery } from '../api/tasks.queries'
+import { taskDetailQuery, tasksListQuery } from '../api/tasks.queries'
 import type { Task, TaskFilters } from '../types'
 import { DeleteTaskDialog } from './DeleteTaskDialog'
 import { ResetFiltersButton } from './ResetFiltersButton'
@@ -12,6 +13,8 @@ import { TaskList } from './TaskList'
 import { TaskListSkeleton } from './TaskListSkeleton'
 import { TaskPagination } from './TaskPagination'
 import { TaskRowActions } from './TaskRowActions'
+
+const PREFETCH_THROTTLE_MS = 250
 
 interface TaskListContentProps {
   filters: TaskFilters
@@ -26,6 +29,7 @@ export function TaskListContent({
   onPageChange,
   onResetFilters,
 }: TaskListContentProps) {
+  const queryClient = useQueryClient()
   const { data, isPending, isPlaceholderData } = useQuery(
     tasksListQuery(filters),
   )
@@ -35,11 +39,37 @@ export function TaskListContent({
     isPlaceholderData && data !== undefined && data.data.length === 0
   const showSkeleton = isPending || isPlaceholderEmpty
 
-  function renderTaskActions(task: Task) {
-    return (
+  const prefetchTask = useCallback(
+    (task: Task) => {
+      void queryClient.prefetchQuery(taskDetailQuery(task.id))
+    },
+    [queryClient],
+  )
+  const throttledPrefetchTask = useThrottledCallback(
+    prefetchTask,
+    PREFETCH_THROTTLE_MS,
+  )
+
+  const prefetchPage = useCallback(
+    (page: number) => {
+      if (page === filters.page) return
+      if (page < 1 || (data && page > data.meta.totalPages)) return
+
+      void queryClient.prefetchQuery(tasksListQuery({ ...filters, page }))
+    },
+    [data, filters, queryClient],
+  )
+  const throttledPrefetchPage = useThrottledCallback(
+    prefetchPage,
+    PREFETCH_THROTTLE_MS,
+  )
+
+  const renderTaskActions = useCallback(
+    (task: Task) => (
       <TaskRowActions task={task} search={filters} onDelete={setTaskToDelete} />
-    )
-  }
+    ),
+    [filters],
+  )
 
   async function handleConfirmDelete() {
     if (!taskToDelete) return
@@ -89,11 +119,16 @@ export function TaskListContent({
               isPlaceholderData && 'opacity-60',
             )}
           >
-            <TaskList tasks={data.data} renderActions={renderTaskActions} />
+            <TaskList
+              tasks={data.data}
+              renderActions={renderTaskActions}
+              onPrefetch={throttledPrefetchTask}
+            />
           </div>
           <TaskPagination
             meta={data.meta}
             onPageChange={onPageChange}
+            onPrefetch={throttledPrefetchPage}
             disabled={isPlaceholderData}
           />
         </div>

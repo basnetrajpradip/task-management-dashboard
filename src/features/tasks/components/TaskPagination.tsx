@@ -11,6 +11,7 @@ import type { TaskListMeta } from '../types'
 interface TaskPaginationProps {
   meta: TaskListMeta
   onPageChange: (page: number) => void
+  onPrefetch?: (page: number) => void
   disabled?: boolean
 }
 
@@ -37,6 +38,7 @@ function pageItems(current: number, total: number): Array<number | 'ellipsis'> {
 export function TaskPagination({
   meta,
   onPageChange,
+  onPrefetch,
   disabled = false,
 }: TaskPaginationProps) {
   const start = meta.total === 0 ? 0 : (meta.page - 1) * meta.limit + 1
@@ -56,6 +58,12 @@ export function TaskPagination({
                 variant="outline"
                 size="sm"
                 onClick={() => onPageChange(meta.page - 1)}
+                onMouseEnter={
+                  onPrefetch ? () => onPrefetch(meta.page - 1) : undefined
+                }
+                onFocus={
+                  onPrefetch ? () => onPrefetch(meta.page - 1) : undefined
+                }
                 disabled={disabled || meta.page <= 1}
                 aria-label="Go to previous page"
               >
@@ -74,6 +82,10 @@ export function TaskPagination({
                     variant={item === meta.page ? 'default' : 'ghost'}
                     size="icon-sm"
                     onClick={() => onPageChange(item)}
+                    onMouseEnter={
+                      onPrefetch ? () => onPrefetch(item) : undefined
+                    }
+                    onFocus={onPrefetch ? () => onPrefetch(item) : undefined}
                     disabled={disabled}
                     aria-current={item === meta.page ? 'page' : undefined}
                     aria-label={`Go to page ${item}`}
@@ -88,6 +100,12 @@ export function TaskPagination({
                 variant="outline"
                 size="sm"
                 onClick={() => onPageChange(meta.page + 1)}
+                onMouseEnter={
+                  onPrefetch ? () => onPrefetch(meta.page + 1) : undefined
+                }
+                onFocus={
+                  onPrefetch ? () => onPrefetch(meta.page + 1) : undefined
+                }
                 disabled={disabled || meta.page >= meta.totalPages}
                 aria-label="Go to next page"
               >

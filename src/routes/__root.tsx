@@ -3,6 +3,7 @@ import {
   Outlet,
   createRootRouteWithContext,
 } from '@tanstack/react-router'
+import { BackToTopButton } from '@/components/common/BackToTopButton'
 import { Toaster } from '@/components/ui/sonner'
 import type { RouterContext } from '@/router'
 
@@ -23,6 +24,7 @@ function RootLayout() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-8">
         <Outlet />
       </main>
+      <BackToTopButton />
       <Toaster />
     </div>
   )
