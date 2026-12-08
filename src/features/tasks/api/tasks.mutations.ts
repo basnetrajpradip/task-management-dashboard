@@ -54,8 +54,11 @@ export function useDeleteTask() {
       queryClient.removeQueries({ queryKey: taskKeys.detail(id) })
       toast.success('Task deleted')
     },
-    onSettled: () => {
-      void queryClient.invalidateQueries({ queryKey: taskKeys.lists() })
+    onSettled: (_data, error) => {
+      void queryClient.invalidateQueries({
+        queryKey: taskKeys.lists(),
+        refetchType: error ? 'none' : 'active',
+      })
     },
   })
 }
