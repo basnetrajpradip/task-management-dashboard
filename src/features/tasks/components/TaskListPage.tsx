@@ -1,10 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
-import { SearchXIcon } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { PencilIcon, PlusIcon, SearchXIcon } from 'lucide-react'
 import { EmptyState } from '@/components/common/EmptyState'
 import { ErrorFallback } from '@/components/common/ErrorFallback'
 import { PageHeader } from '@/components/common/PageHeader'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { tasksListQuery } from '../api/tasks.queries'
+import type { Task } from '../types'
 import { useTaskFilters } from '../hooks/useTaskFilters'
 import { useTaskSearchInput } from '../hooks/useTaskSearchInput'
 import { ResetFiltersButton } from './ResetFiltersButton'
@@ -24,11 +27,35 @@ export function TaskListPage() {
     resetFilters()
   }
 
+  function renderTaskActions(task: Task) {
+    return (
+      <Button variant="ghost" size="sm" asChild>
+        <Link
+          to="/tasks/$taskId/edit"
+          params={{ taskId: task.id }}
+          search={filters}
+          aria-label={`Edit ${task.title}`}
+        >
+          <PencilIcon />
+          Edit
+        </Link>
+      </Button>
+    )
+  }
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Tasks"
         description="Track and manage the work your team has in motion."
+        actions={
+          <Button asChild>
+            <Link to="/tasks/new" search={filters}>
+              <PlusIcon />
+              New task
+            </Link>
+          </Button>
+        }
       />
       <TaskFilters
         searchValue={searchValue}
@@ -68,7 +95,7 @@ export function TaskListPage() {
               isPlaceholderData && 'opacity-60',
             )}
           >
-            <TaskList tasks={data.data} />
+            <TaskList tasks={data.data} renderActions={renderTaskActions} />
           </div>
           <TaskPagination
             meta={data.meta}
