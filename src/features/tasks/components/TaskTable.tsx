@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import type { ReactNode } from 'react'
 import { StatusBadge } from '@/components/common/StatusBadge'
 import {
@@ -26,7 +27,11 @@ interface TaskTableRowProps {
   onPrefetch?: (task: Task) => void
 }
 
-function TaskTableRow({ task, renderActions, onPrefetch }: TaskTableRowProps) {
+const TaskTableRow = memo(function TaskTableRow({
+  task,
+  renderActions,
+  onPrefetch,
+}: TaskTableRowProps) {
   return (
     <TableRow
       onMouseEnter={onPrefetch ? () => onPrefetch(task) : undefined}
@@ -59,7 +64,7 @@ function TaskTableRow({ task, renderActions, onPrefetch }: TaskTableRowProps) {
       ) : null}
     </TableRow>
   )
-}
+})
 
 export function TaskTable({
   tasks,

@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { UserIcon } from 'lucide-react'
 import { StatusBadge } from '@/components/common/StatusBadge'
 import {
@@ -18,7 +19,11 @@ interface TaskCardProps {
   onPrefetch?: (task: Task) => void
 }
 
-export function TaskCard({ task, renderActions, onPrefetch }: TaskCardProps) {
+export const TaskCard = memo(function TaskCard({
+  task,
+  renderActions,
+  onPrefetch,
+}: TaskCardProps) {
   return (
     <Card
       size="sm"
@@ -52,4 +57,4 @@ export function TaskCard({ task, renderActions, onPrefetch }: TaskCardProps) {
       </CardContent>
     </Card>
   )
-}
+})
