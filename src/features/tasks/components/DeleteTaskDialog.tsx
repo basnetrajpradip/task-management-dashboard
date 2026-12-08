@@ -14,6 +14,7 @@ import type { Task } from '../types'
 interface DeleteTaskDialogProps {
   task: Task | null
   isPending: boolean
+  focusTarget?: HTMLElement | null
   onOpenChange: (open: boolean) => void
   onConfirm: () => void
 }
@@ -21,6 +22,7 @@ interface DeleteTaskDialogProps {
 export function DeleteTaskDialog({
   task,
   isPending,
+  focusTarget,
   onOpenChange,
   onConfirm,
 }: DeleteTaskDialogProps) {
@@ -31,7 +33,14 @@ export function DeleteTaskDialog({
         if (!open && !isPending) onOpenChange(open)
       }}
     >
-      <AlertDialogContent>
+      <AlertDialogContent
+        onCloseAutoFocus={(event) => {
+          if (!focusTarget?.isConnected) return
+
+          event.preventDefault()
+          focusTarget.focus()
+        }}
+      >
         <AlertDialogHeader>
           <AlertDialogTitle>Delete task?</AlertDialogTitle>
           <AlertDialogDescription>
@@ -49,7 +58,9 @@ export function DeleteTaskDialog({
               onConfirm()
             }}
           >
-            {isPending ? <Loader2Icon className="animate-spin" /> : null}
+            {isPending ? (
+              <Loader2Icon className="motion-safe:animate-spin" />
+            ) : null}
             {isPending ? 'Deleting...' : 'Delete task'}
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -16,7 +16,9 @@ export function PageHeader({ title, description, actions }: PageHeaderProps) {
         ) : null}
       </div>
       {actions ? (
-        <div className="flex items-center gap-2">{actions}</div>
+        <div className="flex w-full items-center gap-2 sm:w-auto">
+          {actions}
+        </div>
       ) : null}
     </div>
   )

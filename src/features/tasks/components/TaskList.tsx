@@ -19,7 +19,7 @@ export function TaskList({ tasks, renderActions, onPrefetch }: TaskListProps) {
           onPrefetch={onPrefetch}
         />
       </div>
-      <ul className="flex flex-col gap-3 p-3 md:hidden">
+      <ul aria-label="Tasks" className="flex flex-col gap-3 p-3 md:hidden">
         {tasks.map((task) => (
           <li key={task.id}>
             <TaskCard

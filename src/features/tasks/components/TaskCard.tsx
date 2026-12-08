@@ -27,7 +27,7 @@ export const TaskCard = memo(function TaskCard({
   return (
     <Card
       size="sm"
-      className="gap-3"
+      className="gap-3 hover:ring-foreground/20 motion-safe:transition-colors"
       onMouseEnter={onPrefetch ? () => onPrefetch(task) : undefined}
       onFocusCapture={onPrefetch ? () => onPrefetch(task) : undefined}
     >

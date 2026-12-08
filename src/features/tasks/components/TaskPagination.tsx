@@ -71,13 +71,21 @@ export function TaskPagination({
                 <span className="hidden sm:inline">Previous</span>
               </Button>
             </PaginationItem>
+            <PaginationItem className="sm:hidden">
+              <span className="px-2 text-sm text-muted-foreground">
+                Page {meta.page} of {meta.totalPages}
+              </span>
+            </PaginationItem>
             {pages.map((item, index) =>
               item === 'ellipsis' ? (
-                <PaginationItem key={`ellipsis-${index}`}>
+                <PaginationItem
+                  key={`ellipsis-${index}`}
+                  className="hidden sm:block"
+                >
                   <PaginationEllipsis />
                 </PaginationItem>
               ) : (
-                <PaginationItem key={item}>
+                <PaginationItem key={item} className="hidden sm:block">
                   <Button
                     variant={item === meta.page ? 'default' : 'ghost'}
                     size="icon-sm"
