@@ -35,6 +35,8 @@ export function TaskListContent({
   )
   const deleteTask = useDeleteTask()
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null)
+  const [deleteFocusTarget, setDeleteFocusTarget] =
+    useState<HTMLElement | null>(null)
   const isPlaceholderEmpty =
     isPlaceholderData && data !== undefined && data.data.length === 0
   const showSkeleton = isPending || isPlaceholderEmpty
@@ -77,11 +79,19 @@ export function TaskListContent({
     PREFETCH_THROTTLE_MS,
   )
 
+  const requestDelete = useCallback((task: Task) => {
+    const activeElement = document.activeElement
+    setDeleteFocusTarget(
+      activeElement instanceof HTMLElement ? activeElement : null,
+    )
+    setTaskToDelete(task)
+  }, [])
+
   const renderTaskActions = useCallback(
     (task: Task) => (
-      <TaskRowActions task={task} search={filters} onDelete={setTaskToDelete} />
+      <TaskRowActions task={task} search={filters} onDelete={requestDelete} />
     ),
-    [filters],
+    [filters, requestDelete],
   )
 
   async function handleConfirmDelete() {
@@ -158,6 +168,7 @@ export function TaskListContent({
       <DeleteTaskDialog
         task={taskToDelete}
         isPending={deleteTask.isPending}
+        focusTarget={deleteFocusTarget}
         onOpenChange={() => setTaskToDelete(null)}
         onConfirm={() => void handleConfirmDelete()}
       />

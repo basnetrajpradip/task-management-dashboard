@@ -11,12 +11,14 @@ import {
 
 interface DiscardChangesDialogProps {
   open: boolean
+  focusTarget?: HTMLElement | null
   onClose: () => void
   onDiscard: () => void
 }
 
 export function DiscardChangesDialog({
   open,
+  focusTarget,
   onClose,
   onDiscard,
 }: DiscardChangesDialogProps) {
@@ -27,7 +29,14 @@ export function DiscardChangesDialog({
         if (!nextOpen) onClose()
       }}
     >
-      <AlertDialogContent>
+      <AlertDialogContent
+        onCloseAutoFocus={(event) => {
+          if (!focusTarget?.isConnected) return
+
+          event.preventDefault()
+          focusTarget.focus()
+        }}
+      >
         <AlertDialogHeader>
           <AlertDialogTitle>Discard unsaved changes?</AlertDialogTitle>
           <AlertDialogDescription>
