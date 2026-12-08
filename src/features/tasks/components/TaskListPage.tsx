@@ -26,6 +26,9 @@ export function TaskListPage() {
     useQuery(tasksListQuery(filters))
   const deleteTask = useDeleteTask()
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null)
+  const isPlaceholderEmpty =
+    isPlaceholderData && data !== undefined && data.data.length === 0
+  const showSkeleton = isPending || isPlaceholderEmpty
 
   function handleReset() {
     setSearchValue('')
@@ -95,11 +98,11 @@ export function TaskListPage() {
         onSearchChange={setSearchValue}
         onReset={handleReset}
       />
-      {isPending ? <TaskListSkeleton /> : null}
-      {!isPending && isError ? (
+      {showSkeleton ? <TaskListSkeleton /> : null}
+      {!showSkeleton && isError ? (
         <ErrorFallback error={error} onRetry={() => void refetch()} />
       ) : null}
-      {!isPending && !isError && data && data.data.length === 0 ? (
+      {!showSkeleton && !isError && data && data.data.length === 0 ? (
         isFiltered ? (
           <EmptyState
             icon={<SearchXIcon className="size-5" />}
@@ -120,7 +123,7 @@ export function TaskListPage() {
           />
         )
       ) : null}
-      {!isPending && !isError && data && data.data.length > 0 ? (
+      {!showSkeleton && !isError && data && data.data.length > 0 ? (
         <div className="space-y-4">
           <div
             className={cn(
