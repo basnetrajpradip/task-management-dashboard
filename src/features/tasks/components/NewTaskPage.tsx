@@ -26,6 +26,9 @@ export function NewTaskPage() {
 
   async function handleSubmit(values: TaskFormValues) {
     await createTask.mutateAsync(values)
+  }
+
+  function handleSaved() {
     void navigate({ to: '/tasks', search })
   }
 
@@ -40,6 +43,7 @@ export function NewTaskPage() {
           <TaskForm
             defaultValues={defaultValues}
             onSubmit={handleSubmit}
+            onSaved={handleSaved}
             isSubmitting={createTask.isPending}
             submitLabel="Create task"
             cancelSearch={search}

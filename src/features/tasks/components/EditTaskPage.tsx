@@ -19,6 +19,9 @@ export function EditTaskPage({ taskId }: EditTaskPageProps) {
 
   async function handleSubmit(values: TaskFormValues) {
     await updateTask.mutateAsync({ id: taskId, values })
+  }
+
+  function handleSaved() {
     void navigate({ to: '/tasks', search })
   }
 
@@ -33,6 +36,7 @@ export function EditTaskPage({ taskId }: EditTaskPageProps) {
           <TaskForm
             defaultValues={task}
             onSubmit={handleSubmit}
+            onSaved={handleSaved}
             isSubmitting={updateTask.isPending}
             submitLabel="Save changes"
             cancelSearch={search}
