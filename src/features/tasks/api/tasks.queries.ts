@@ -1,4 +1,4 @@
-import { queryOptions } from '@tanstack/react-query'
+import { keepPreviousData, queryOptions } from '@tanstack/react-query'
 import type { TaskFilters } from '../types'
 import { fetchTask, fetchTasks } from './tasks.api'
 
@@ -13,6 +13,7 @@ export function tasksListQuery(filters: TaskFilters) {
   return queryOptions({
     queryKey: taskKeys.list(filters),
     queryFn: () => fetchTasks(filters),
+    placeholderData: keepPreviousData,
   })
 }
 
