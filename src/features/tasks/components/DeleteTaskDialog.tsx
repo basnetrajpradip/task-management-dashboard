@@ -49,7 +49,9 @@ export function DeleteTaskDialog({
               onConfirm()
             }}
           >
-            {isPending ? <Loader2Icon className="animate-spin" /> : null}
+            {isPending ? (
+              <Loader2Icon className="motion-safe:animate-spin" />
+            ) : null}
             {isPending ? 'Deleting...' : 'Delete task'}
           </AlertDialogAction>
         </AlertDialogFooter>

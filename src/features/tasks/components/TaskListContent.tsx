@@ -115,7 +115,7 @@ export function TaskListContent({
         <div className="space-y-4">
           <div
             className={cn(
-              'transition-opacity',
+              'motion-safe:transition-opacity',
               isPlaceholderData && 'opacity-60',
             )}
           >

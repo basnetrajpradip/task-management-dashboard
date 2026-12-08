@@ -19,31 +19,40 @@ export function TaskListSkeleton() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="px-4">Task</TableHead>
-              <TableHead className="px-4">Status</TableHead>
-              <TableHead className="px-4">Priority</TableHead>
-              <TableHead className="px-4">Due date</TableHead>
-              <TableHead className="px-4">Assignee</TableHead>
+              <TableHead className="px-3">Task</TableHead>
+              <TableHead className="px-3">Status</TableHead>
+              <TableHead className="px-3">Priority</TableHead>
+              <TableHead className="px-3">Due date</TableHead>
+              <TableHead className="hidden px-3 lg:table-cell">
+                Assignee
+              </TableHead>
+              <TableHead className="px-3 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {rows.map((row) => (
               <TableRow key={row}>
-                <TableCell className="px-4 py-3">
-                  <Skeleton className="h-4 w-48" />
+                <TableCell className="px-3 py-3">
+                  <Skeleton className="h-4 w-48 max-w-full" />
                   <Skeleton className="mt-1.5 h-3 w-32" />
                 </TableCell>
-                <TableCell className="px-4">
+                <TableCell className="px-3">
                   <Skeleton className="h-5 w-20 rounded-full" />
                 </TableCell>
-                <TableCell className="px-4">
+                <TableCell className="px-3">
                   <Skeleton className="h-5 w-16 rounded-full" />
                 </TableCell>
-                <TableCell className="px-4">
+                <TableCell className="px-3">
                   <Skeleton className="h-4 w-24" />
                 </TableCell>
-                <TableCell className="px-4">
+                <TableCell className="hidden px-3 lg:table-cell">
                   <Skeleton className="h-4 w-24" />
+                </TableCell>
+                <TableCell className="px-3">
+                  <div className="flex justify-end gap-1">
+                    <Skeleton className="size-10" />
+                    <Skeleton className="size-10" />
+                  </div>
                 </TableCell>
               </TableRow>
             ))}

@@ -17,18 +17,28 @@ export function TaskFormActions({
   return (
     <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
       {pending ? (
-        <Button type="button" variant="outline" disabled>
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full sm:w-auto"
+          disabled
+        >
           Cancel
         </Button>
       ) : (
-        <Button type="button" variant="outline" asChild>
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full sm:w-auto"
+          asChild
+        >
           <Link to="/tasks" search={cancelSearch}>
             Cancel
           </Link>
         </Button>
       )}
-      <Button type="submit" disabled={pending}>
-        {pending ? <Loader2Icon className="animate-spin" /> : null}
+      <Button type="submit" className="w-full sm:w-auto" disabled={pending}>
+        {pending ? <Loader2Icon className="motion-safe:animate-spin" /> : null}
         {pending ? 'Saving...' : submitLabel}
       </Button>
     </div>

@@ -37,7 +37,7 @@ const TaskTableRow = memo(function TaskTableRow({
       onMouseEnter={onPrefetch ? () => onPrefetch(task) : undefined}
       onFocusCapture={onPrefetch ? () => onPrefetch(task) : undefined}
     >
-      <TableCell className="max-w-80 whitespace-normal">
+      <TableCell className="max-w-48 px-3 whitespace-normal lg:max-w-80">
         <span className="block truncate font-medium" title={task.title}>
           {task.title}
         </span>
@@ -47,20 +47,20 @@ const TaskTableRow = memo(function TaskTableRow({
           </span>
         ) : null}
       </TableCell>
-      <TableCell className="px-4">
+      <TableCell className="px-3">
         <StatusBadge status={task.status} />
       </TableCell>
-      <TableCell className="px-4">
+      <TableCell className="px-3">
         <PriorityBadge priority={task.priority} />
       </TableCell>
-      <TableCell className="px-4">
+      <TableCell className="px-3">
         <TaskDueDate task={task} />
       </TableCell>
-      <TableCell className="px-4 text-muted-foreground">
+      <TableCell className="hidden px-3 text-muted-foreground lg:table-cell">
         {task.assignedTo || 'Unassigned'}
       </TableCell>
       {renderActions ? (
-        <TableCell className="px-4 text-right">{renderActions(task)}</TableCell>
+        <TableCell className="px-3 text-right">{renderActions(task)}</TableCell>
       ) : null}
     </TableRow>
   )
@@ -75,13 +75,13 @@ export function TaskTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="px-4">Task</TableHead>
-          <TableHead className="px-4">Status</TableHead>
-          <TableHead className="px-4">Priority</TableHead>
-          <TableHead className="px-4">Due date</TableHead>
-          <TableHead className="px-4">Assignee</TableHead>
+          <TableHead className="px-3">Task</TableHead>
+          <TableHead className="px-3">Status</TableHead>
+          <TableHead className="px-3">Priority</TableHead>
+          <TableHead className="px-3">Due date</TableHead>
+          <TableHead className="hidden px-3 lg:table-cell">Assignee</TableHead>
           {renderActions ? (
-            <TableHead className="px-4 text-right">Actions</TableHead>
+            <TableHead className="px-3 text-right">Actions</TableHead>
           ) : null}
         </TableRow>
       </TableHeader>

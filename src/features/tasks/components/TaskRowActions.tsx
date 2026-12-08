@@ -24,7 +24,7 @@ export function TaskRowActions({
           aria-label={`Edit ${task.title}`}
         >
           <PencilIcon />
-          Edit
+          <span className="md:hidden lg:inline">Edit</span>
         </Link>
       </Button>
       <Button
@@ -35,7 +35,7 @@ export function TaskRowActions({
         aria-label={`Delete ${task.title}`}
       >
         <Trash2Icon />
-        Delete
+        <span className="md:hidden lg:inline">Delete</span>
       </Button>
     </div>
   )
