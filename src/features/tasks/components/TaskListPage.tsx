@@ -1,15 +1,18 @@
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { PencilIcon, PlusIcon, SearchXIcon } from 'lucide-react'
+import { PencilIcon, PlusIcon, SearchXIcon, Trash2Icon } from 'lucide-react'
 import { EmptyState } from '@/components/common/EmptyState'
 import { ErrorFallback } from '@/components/common/ErrorFallback'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useDeleteTask } from '../api/tasks.mutations'
 import { tasksListQuery } from '../api/tasks.queries'
 import type { Task } from '../types'
 import { useTaskFilters } from '../hooks/useTaskFilters'
 import { useTaskSearchInput } from '../hooks/useTaskSearchInput'
+import { DeleteTaskDialog } from './DeleteTaskDialog'
 import { ResetFiltersButton } from './ResetFiltersButton'
 import { TaskFilters } from './TaskFilters'
 import { TaskList } from './TaskList'
@@ -21,25 +24,55 @@ export function TaskListPage() {
   const { value: searchValue, setValue: setSearchValue } = useTaskSearchInput()
   const { data, isPending, isError, error, refetch, isPlaceholderData } =
     useQuery(tasksListQuery(filters))
+  const deleteTask = useDeleteTask()
+  const [taskToDelete, setTaskToDelete] = useState<Task | null>(null)
 
   function handleReset() {
     setSearchValue('')
     resetFilters()
   }
 
+  async function handleConfirmDelete() {
+    if (!taskToDelete) return
+
+    const isLastRowOnPage = data?.data.length === 1 && filters.page > 1
+
+    try {
+      await deleteTask.mutateAsync(taskToDelete.id)
+    } catch {
+      return
+    }
+
+    setTaskToDelete(null)
+
+    if (isLastRowOnPage) setPage(filters.page - 1)
+  }
+
   function renderTaskActions(task: Task) {
     return (
-      <Button variant="ghost" size="sm" asChild>
-        <Link
-          to="/tasks/$taskId/edit"
-          params={{ taskId: task.id }}
-          search={filters}
-          aria-label={`Edit ${task.title}`}
+      <div className="flex items-center justify-end gap-1">
+        <Button variant="ghost" size="sm" asChild>
+          <Link
+            to="/tasks/$taskId/edit"
+            params={{ taskId: task.id }}
+            search={filters}
+            aria-label={`Edit ${task.title}`}
+          >
+            <PencilIcon />
+            Edit
+          </Link>
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="text-destructive hover:text-destructive"
+          onClick={() => setTaskToDelete(task)}
+          aria-label={`Delete ${task.title}`}
         >
-          <PencilIcon />
-          Edit
-        </Link>
-      </Button>
+          <Trash2Icon />
+          Delete
+        </Button>
+      </div>
     )
   }
 
@@ -104,6 +137,12 @@ export function TaskListPage() {
           />
         </div>
       ) : null}
+      <DeleteTaskDialog
+        task={taskToDelete}
+        isPending={deleteTask.isPending}
+        onOpenChange={() => setTaskToDelete(null)}
+        onConfirm={() => void handleConfirmDelete()}
+      />
     </div>
   )
 }
