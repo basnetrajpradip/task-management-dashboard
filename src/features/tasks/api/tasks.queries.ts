@@ -14,6 +14,7 @@ export function tasksListQuery(filters: TaskFilters) {
     queryKey: taskKeys.list(filters),
     queryFn: () => fetchTasks(filters),
     placeholderData: keepPreviousData,
+    throwOnError: (_error, query) => query.state.data === undefined,
   })
 }
 
