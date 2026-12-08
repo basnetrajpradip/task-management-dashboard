@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
 import type { TaskFormValues } from '../types'
 import { createTask, updateTask } from './tasks.api'
 import { taskKeys } from './tasks.queries'
@@ -16,6 +17,7 @@ export function useUpdateTask() {
     onSuccess: (task) => {
       queryClient.setQueryData(taskKeys.detail(task.id), task)
       void queryClient.invalidateQueries({ queryKey: taskKeys.lists() })
+      toast.success('Task updated')
     },
   })
 }
@@ -28,6 +30,7 @@ export function useCreateTask() {
     onSuccess: (task) => {
       queryClient.setQueryData(taskKeys.detail(task.id), task)
       void queryClient.invalidateQueries({ queryKey: taskKeys.lists() })
+      toast.success('Task created')
     },
   })
 }
