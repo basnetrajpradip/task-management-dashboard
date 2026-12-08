@@ -38,6 +38,19 @@ export function TaskListContent({
   const isPlaceholderEmpty =
     isPlaceholderData && data !== undefined && data.data.length === 0
   const showSkeleton = isPending || isPlaceholderEmpty
+  const total = data?.meta.total ?? 0
+  const firstResult =
+    data && total > 0 ? (data.meta.page - 1) * data.meta.limit + 1 : 0
+  const lastResult = data
+    ? Math.min(data.meta.page * data.meta.limit, total)
+    : 0
+  const statusMessage = isPending
+    ? 'Loading tasks'
+    : total === 0
+      ? isFiltered
+        ? 'No tasks match your filters'
+        : 'No tasks yet'
+      : `Showing ${firstResult}-${lastResult} of ${total} tasks`
 
   const prefetchTask = useCallback(
     (task: Task) => {
@@ -89,6 +102,14 @@ export function TaskListContent({
 
   return (
     <>
+      <p
+        className="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {statusMessage}
+      </p>
       {showSkeleton ? <TaskListSkeleton /> : null}
       {!showSkeleton && data && data.data.length === 0 ? (
         isFiltered ? (
@@ -114,6 +135,7 @@ export function TaskListContent({
       {!showSkeleton && data && data.data.length > 0 ? (
         <div className="space-y-4">
           <div
+            aria-busy={isPlaceholderData}
             className={cn(
               'motion-safe:transition-opacity',
               isPlaceholderData && 'opacity-60',

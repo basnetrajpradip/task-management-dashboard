@@ -72,7 +72,7 @@ export function TaskTable({
   onPrefetch,
 }: TaskTableProps) {
   return (
-    <Table>
+    <Table aria-label="Tasks">
       <TableHeader>
         <TableRow>
           <TableHead className="px-3">Task</TableHead>
