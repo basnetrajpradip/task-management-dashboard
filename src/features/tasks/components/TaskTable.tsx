@@ -37,7 +37,7 @@ const TaskTableRow = memo(function TaskTableRow({
       onMouseEnter={onPrefetch ? () => onPrefetch(task) : undefined}
       onFocusCapture={onPrefetch ? () => onPrefetch(task) : undefined}
     >
-      <TableCell className="max-w-48 px-3 whitespace-normal lg:max-w-80">
+      <TableCell className="max-w-44 px-3 whitespace-normal lg:max-w-72 xl:max-w-80">
         <span className="block truncate font-medium" title={task.title}>
           {task.title}
         </span>
