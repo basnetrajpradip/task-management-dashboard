@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import type { TaskFilters } from '../types'
 
@@ -7,23 +8,24 @@ export function useTaskFilters() {
   const filters = useSearch({ from: '/tasks/' })
   const navigate = useNavigate({ from: '/tasks/' })
 
-  function updateFilters(
-    patch: TaskFilterPatch,
-    options?: { replace?: boolean },
-  ) {
-    void navigate({
-      search: (previous) => ({
-        ...previous,
-        ...patch,
-        page: patch.page ?? 1,
-      }),
-      replace: options?.replace ?? false,
-    })
-  }
+  const updateFilters = useCallback(
+    (patch: TaskFilterPatch, options?: { replace?: boolean }) => {
+      void navigate({
+        search: (previous) => ({
+          ...previous,
+          ...patch,
+          page: patch.page ?? 1,
+        }),
+        replace: options?.replace ?? false,
+      })
+    },
+    [navigate],
+  )
 
-  function setPage(page: number) {
-    updateFilters({ page })
-  }
+  const setPage = useCallback(
+    (page: number) => updateFilters({ page }),
+    [updateFilters],
+  )
 
   return { filters, updateFilters, setPage }
 }

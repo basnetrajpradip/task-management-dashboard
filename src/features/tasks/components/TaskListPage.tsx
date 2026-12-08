@@ -5,12 +5,15 @@ import { PageHeader } from '@/components/common/PageHeader'
 import { cn } from '@/lib/utils'
 import { tasksListQuery } from '../api/tasks.queries'
 import { useTaskFilters } from '../hooks/useTaskFilters'
+import { useTaskSearchInput } from '../hooks/useTaskSearchInput'
 import { TaskList } from './TaskList'
 import { TaskListSkeleton } from './TaskListSkeleton'
 import { TaskPagination } from './TaskPagination'
+import { TaskSearchInput } from './TaskSearchInput'
 
 export function TaskListPage() {
   const { filters, setPage } = useTaskFilters()
+  const { value: searchValue, setValue: setSearchValue } = useTaskSearchInput()
   const { data, isPending, isError, error, refetch, isPlaceholderData } =
     useQuery(tasksListQuery(filters))
 
@@ -20,6 +23,9 @@ export function TaskListPage() {
         title="Tasks"
         description="Track and manage the work your team has in motion."
       />
+      <div className="max-w-sm">
+        <TaskSearchInput value={searchValue} onChange={setSearchValue} />
+      </div>
       {isPending ? <TaskListSkeleton /> : null}
       {!isPending && isError ? (
         <ErrorFallback error={error} onRetry={() => void refetch()} />
