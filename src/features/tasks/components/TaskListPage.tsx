@@ -6,10 +6,10 @@ import { cn } from '@/lib/utils'
 import { tasksListQuery } from '../api/tasks.queries'
 import { useTaskFilters } from '../hooks/useTaskFilters'
 import { useTaskSearchInput } from '../hooks/useTaskSearchInput'
+import { TaskFilters } from './TaskFilters'
 import { TaskList } from './TaskList'
 import { TaskListSkeleton } from './TaskListSkeleton'
 import { TaskPagination } from './TaskPagination'
-import { TaskSearchInput } from './TaskSearchInput'
 
 export function TaskListPage() {
   const { filters, setPage } = useTaskFilters()
@@ -23,9 +23,7 @@ export function TaskListPage() {
         title="Tasks"
         description="Track and manage the work your team has in motion."
       />
-      <div className="max-w-sm">
-        <TaskSearchInput value={searchValue} onChange={setSearchValue} />
-      </div>
+      <TaskFilters searchValue={searchValue} onSearchChange={setSearchValue} />
       {isPending ? <TaskListSkeleton /> : null}
       {!isPending && isError ? (
         <ErrorFallback error={error} onRetry={() => void refetch()} />
