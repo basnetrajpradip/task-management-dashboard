@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { UserIcon } from 'lucide-react'
 import { StatusBadge } from '@/components/common/StatusBadge'
 import {
@@ -15,11 +16,21 @@ import { TaskDueDate } from './TaskDueDate'
 interface TaskCardProps {
   task: Task
   renderActions?: TaskRowActions
+  onPrefetch?: (task: Task) => void
 }
 
-export function TaskCard({ task, renderActions }: TaskCardProps) {
+export const TaskCard = memo(function TaskCard({
+  task,
+  renderActions,
+  onPrefetch,
+}: TaskCardProps) {
   return (
-    <Card size="sm" className="gap-3">
+    <Card
+      size="sm"
+      className="gap-3"
+      onMouseEnter={onPrefetch ? () => onPrefetch(task) : undefined}
+      onFocusCapture={onPrefetch ? () => onPrefetch(task) : undefined}
+    >
       <CardHeader>
         <CardTitle className="min-w-0 text-sm">
           <span className="block truncate" title={task.title}>
@@ -46,4 +57,4 @@ export function TaskCard({ task, renderActions }: TaskCardProps) {
       </CardContent>
     </Card>
   )
-}
+})

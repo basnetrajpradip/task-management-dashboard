@@ -4,6 +4,7 @@ import {
   notFound,
   stripSearchParams,
 } from '@tanstack/react-router'
+import { QueryErrorBoundary } from '@/components/common/QueryErrorBoundary'
 import { EditTaskPage } from '@/features/tasks/components/EditTaskPage'
 import { TaskFormSkeleton } from '@/features/tasks/components/TaskFormSkeleton'
 import { TaskNotFound } from '@/features/tasks/components/TaskNotFound'
@@ -35,8 +36,10 @@ function EditTaskRoute() {
   const { taskId } = Route.useParams()
 
   return (
-    <Suspense fallback={<TaskFormSkeleton />}>
-      <EditTaskPage taskId={taskId} />
-    </Suspense>
+    <QueryErrorBoundary title="Could not load this task">
+      <Suspense fallback={<TaskFormSkeleton />}>
+        <EditTaskPage taskId={taskId} />
+      </Suspense>
+    </QueryErrorBoundary>
   )
 }
