@@ -7,10 +7,13 @@ import {
 } from '@/components/ui/select'
 import { useTaskFilters } from '../hooks/useTaskFilters'
 import type { TaskFilters as TaskFilterValues } from '../types'
+import { ResetFiltersButton } from './ResetFiltersButton'
 import { TaskSearchInput } from './TaskSearchInput'
 
 type StatusFilter = TaskFilterValues['status']
 type PriorityFilter = TaskFilterValues['priority']
+type SortBy = TaskFilterValues['sortBy']
+type SortOrder = TaskFilterValues['order']
 
 const statusOptions: Array<{ value: StatusFilter; label: string }> = [
   { value: 'all', label: 'All statuses' },
@@ -26,13 +29,63 @@ const priorityOptions: Array<{ value: PriorityFilter; label: string }> = [
   { value: 'high', label: 'High' },
 ]
 
+interface SortOption {
+  value: string
+  label: string
+  sortBy: SortBy
+  order: SortOrder
+}
+
+const sortOptions: SortOption[] = [
+  {
+    value: 'dueDate-asc',
+    label: 'Due date, soonest first',
+    sortBy: 'dueDate',
+    order: 'asc',
+  },
+  {
+    value: 'dueDate-desc',
+    label: 'Due date, latest first',
+    sortBy: 'dueDate',
+    order: 'desc',
+  },
+  {
+    value: 'createdAt-desc',
+    label: 'Newest created',
+    sortBy: 'createdAt',
+    order: 'desc',
+  },
+  {
+    value: 'createdAt-asc',
+    label: 'Oldest created',
+    sortBy: 'createdAt',
+    order: 'asc',
+  },
+]
+
+function sortValue(filters: TaskFilterValues): string {
+  return `${filters.sortBy}-${filters.order}`
+}
+
 interface TaskFiltersProps {
   searchValue: string
   onSearchChange: (value: string) => void
+  onReset: () => void
 }
 
-export function TaskFilters({ searchValue, onSearchChange }: TaskFiltersProps) {
-  const { filters, updateFilters } = useTaskFilters()
+export function TaskFilters({
+  searchValue,
+  onSearchChange,
+  onReset,
+}: TaskFiltersProps) {
+  const { filters, updateFilters, isFiltered } = useTaskFilters()
+
+  function handleSortChange(value: string) {
+    const option = sortOptions.find((item) => item.value === value)
+    if (!option) return
+
+    updateFilters({ sortBy: option.sortBy, order: option.order })
+  }
 
   return (
     <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
@@ -76,6 +129,24 @@ export function TaskFilters({ searchValue, onSearchChange }: TaskFiltersProps) {
           ))}
         </SelectContent>
       </Select>
+      <Select value={sortValue(filters)} onValueChange={handleSortChange}>
+        <SelectTrigger className="w-full md:w-52" aria-label="Sort tasks">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {sortOptions.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      {isFiltered ? (
+        <ResetFiltersButton
+          onReset={onReset}
+          className="w-full md:ml-auto md:w-auto"
+        />
+      ) : null}
     </div>
   )
 }

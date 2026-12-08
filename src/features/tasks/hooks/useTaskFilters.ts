@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
+import { taskSearchDefaults } from '../schemas/task.schema'
 import type { TaskFilters } from '../types'
 
 type TaskFilterPatch = Partial<TaskFilters>
@@ -27,5 +28,16 @@ export function useTaskFilters() {
     [updateFilters],
   )
 
-  return { filters, updateFilters, setPage }
+  const resetFilters = useCallback(() => {
+    void navigate({ search: { ...taskSearchDefaults } })
+  }, [navigate])
+
+  const isFiltered =
+    filters.q !== taskSearchDefaults.q ||
+    filters.status !== taskSearchDefaults.status ||
+    filters.priority !== taskSearchDefaults.priority ||
+    filters.sortBy !== taskSearchDefaults.sortBy ||
+    filters.order !== taskSearchDefaults.order
+
+  return { filters, updateFilters, setPage, resetFilters, isFiltered }
 }
