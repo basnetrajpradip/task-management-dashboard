@@ -1,0 +1,33 @@
+import { InboxIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
+
+interface EmptyStateProps {
+  title: string
+  description?: string
+  action?: ReactNode
+  icon?: ReactNode
+}
+
+export function EmptyState({
+  title,
+  description,
+  action,
+  icon,
+}: EmptyStateProps) {
+  return (
+    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-16 text-center">
+      <div className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
+        {icon ?? <InboxIcon className="size-5" />}
+      </div>
+      <div className="space-y-1">
+        <h2 className="text-base font-semibold">{title}</h2>
+        {description ? (
+          <p className="mx-auto max-w-sm text-sm text-muted-foreground">
+            {description}
+          </p>
+        ) : null}
+      </div>
+      {action}
+    </div>
+  )
+}

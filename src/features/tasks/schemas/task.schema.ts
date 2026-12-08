@@ -30,11 +30,20 @@ export const taskSchema = taskFormSchema.extend({
   updatedAt: z.iso.datetime(),
 })
 
+export const taskSearchDefaults = {
+  q: '',
+  status: 'all',
+  priority: 'all',
+  sortBy: 'dueDate',
+  order: 'asc',
+  page: 1,
+} as const
+
 export const taskSearchSchema = z.object({
-  q: z.string().trim().catch(''),
-  status: taskStatusSchema.or(z.literal('all')).catch('all'),
-  priority: taskPrioritySchema.or(z.literal('all')).catch('all'),
-  sortBy: z.enum(['dueDate', 'createdAt']).catch('dueDate'),
-  order: z.enum(['asc', 'desc']).catch('asc'),
-  page: z.coerce.number().int().min(1).catch(1),
+  q: z.string().trim().default('').catch(''),
+  status: taskStatusSchema.or(z.literal('all')).default('all').catch('all'),
+  priority: taskPrioritySchema.or(z.literal('all')).default('all').catch('all'),
+  sortBy: z.enum(['dueDate', 'createdAt']).default('dueDate').catch('dueDate'),
+  order: z.enum(['asc', 'desc']).default('asc').catch('asc'),
+  page: z.coerce.number().int().min(1).default(1).catch(1),
 })
