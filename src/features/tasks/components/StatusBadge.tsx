@@ -9,10 +9,9 @@ const statusLabels: Record<TaskStatus, string> = {
 }
 
 const statusStyles: Record<TaskStatus, string> = {
-  todo: 'bg-slate-100 text-slate-600 ring-slate-500/10 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-400/10',
-  in_progress:
-    'bg-sky-50 text-sky-700 ring-sky-500/15 dark:bg-sky-950 dark:text-sky-200 dark:ring-sky-400/10',
-  done: 'bg-emerald-50 text-emerald-700 ring-emerald-500/15 dark:bg-emerald-950 dark:text-emerald-200 dark:ring-emerald-400/10',
+  todo: 'bg-muted text-muted-foreground ring-border',
+  in_progress: 'bg-foreground text-background ring-foreground/10',
+  done: 'bg-primary text-primary-foreground ring-primary/30',
 }
 
 interface StatusBadgeProps {

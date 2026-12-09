@@ -18,7 +18,7 @@ export function AppBrand({ className, onNavigate }: AppBrandProps) {
       )}
     >
       <CheckCheckIcon aria-hidden="true" className="size-6 shrink-0" />
-      <span className="truncate text-[15px] font-semibold tracking-tight">
+      <span className="truncate text-base font-bold tracking-tight">
         Task Manager
       </span>
     </Link>

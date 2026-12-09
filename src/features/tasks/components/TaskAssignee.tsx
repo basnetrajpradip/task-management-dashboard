@@ -24,7 +24,7 @@ export function TaskAssignee({ name, className }: TaskAssigneeProps) {
         className={cn(
           'flex size-7 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ring-1 ring-inset',
           assigned
-            ? 'bg-primary/10 text-primary ring-primary/15'
+            ? 'bg-secondary text-secondary-foreground ring-border'
             : 'bg-muted text-muted-foreground ring-border',
         )}
       >

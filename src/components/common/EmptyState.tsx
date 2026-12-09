@@ -16,7 +16,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-2xl bg-card px-6 py-16 text-center shadow-sm ring-1 ring-foreground/5">
-      <div className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+      <div className="flex size-11 items-center justify-center rounded-full bg-primary/20 text-foreground">
         {icon ?? <InboxIcon className="size-5" />}
       </div>
       <div className="space-y-1">

@@ -25,13 +25,13 @@ function RootLayout() {
         Skip to content
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 lg:block">
+      <aside className="fixed top-3 bottom-3 left-3 z-40 hidden w-72 overflow-hidden rounded-3xl shadow-2xl ring-1 shadow-black/10 ring-black/5 lg:block">
         <AppSidebar />
       </aside>
 
       <MobileSidebar open={navigationOpen} onOpenChange={setNavigationOpen} />
 
-      <div className="lg:pl-72">
+      <div className="lg:pl-[19.5rem]">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border/70 bg-background/90 px-4 backdrop-blur lg:hidden">
           <Button
             type="button"
@@ -43,7 +43,7 @@ function RootLayout() {
             <MenuIcon />
           </Button>
           <AppBrand />
-          <span className="ml-auto flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-orange-500 text-xs font-semibold text-teal-950 ring-2 ring-background">
+          <span className="ml-auto flex size-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground ring-2 ring-background">
             AM
           </span>
         </header>

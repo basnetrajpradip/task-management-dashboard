@@ -48,7 +48,7 @@ function navLinkClass(active: boolean): string {
   return cn(
     'group flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors',
     active
-      ? 'bg-white/[0.12] text-white ring-1 ring-white/10'
+      ? 'bg-sidebar-primary text-sidebar-primary-foreground shadow-sm ring-1 ring-sidebar-primary/30'
       : 'text-sidebar-foreground/65 hover:bg-white/[0.06] hover:text-white',
   )
 }
@@ -82,7 +82,7 @@ function SidebarLink({
         className={cn(
           'flex size-5 shrink-0 items-center justify-center transition-colors',
           active
-            ? 'text-sidebar-primary'
+            ? 'text-sidebar-primary-foreground'
             : 'text-sidebar-foreground/40 group-hover:text-sidebar-foreground/80',
         )}
       >
@@ -187,7 +187,7 @@ export function AppSidebar({
       <div className="border-t border-white/10 p-3">
         <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-3">
           <div className="relative shrink-0">
-            <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-orange-500 text-sm font-semibold text-teal-950 ring-2 ring-white/15">
+            <span className="flex size-10 items-center justify-center rounded-full bg-sidebar-primary text-sm font-bold text-sidebar-primary-foreground ring-2 ring-white/15">
               AM
             </span>
             <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-sidebar bg-emerald-400" />
