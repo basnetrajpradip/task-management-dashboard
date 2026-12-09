@@ -1,11 +1,8 @@
-export const MOBILE_PAGE_NUMBERS = 3
-export const DESKTOP_PAGE_NUMBERS = 5
-
 function pageRange(start: number, end: number): number[] {
   return Array.from({ length: end - start + 1 }, (_, index) => start + index)
 }
 
-export function pageItems(
+export function getPageItems(
   current: number,
   total: number,
   maxPageNumbers: number,
