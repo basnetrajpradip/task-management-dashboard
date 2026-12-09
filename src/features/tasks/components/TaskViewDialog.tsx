@@ -30,7 +30,7 @@ export function TaskViewDialog({
 }: TaskViewDialogProps) {
   return (
     <Dialog open={task !== null} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85svh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[85svh] w-[calc(100%-2rem)] overflow-y-auto sm:max-w-2xl">
         {task ? (
           <>
             <DialogHeader>
