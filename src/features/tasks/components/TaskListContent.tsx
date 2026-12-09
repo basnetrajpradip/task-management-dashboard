@@ -13,6 +13,7 @@ import { TaskList } from './TaskList'
 import { TaskListSkeleton } from './TaskListSkeleton'
 import { TaskPagination } from './TaskPagination'
 import { TaskRowActions } from './TaskRowActions'
+import { TaskViewDialog } from './TaskViewDialog'
 
 const PREFETCH_THROTTLE_MS = 250
 
@@ -34,6 +35,7 @@ export function TaskListContent({
     tasksListQuery(filters),
   )
   const deleteTask = useDeleteTask()
+  const [taskToView, setTaskToView] = useState<Task | null>(null)
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null)
   const isPlaceholderEmpty =
     isPlaceholderData && data !== undefined && data.data.length === 0
@@ -79,7 +81,12 @@ export function TaskListContent({
 
   const renderTaskActions = useCallback(
     (task: Task) => (
-      <TaskRowActions task={task} search={filters} onDelete={setTaskToDelete} />
+      <TaskRowActions
+        task={task}
+        search={filters}
+        onView={setTaskToView}
+        onDelete={setTaskToDelete}
+      />
     ),
     [filters],
   )
@@ -155,6 +162,11 @@ export function TaskListContent({
           />
         </div>
       ) : null}
+      <TaskViewDialog
+        task={taskToView}
+        search={filters}
+        onOpenChange={() => setTaskToView(null)}
+      />
       <DeleteTaskDialog
         task={taskToDelete}
         isPending={deleteTask.isPending}

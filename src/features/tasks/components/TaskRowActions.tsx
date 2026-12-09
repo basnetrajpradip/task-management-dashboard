@@ -1,21 +1,33 @@
 import { Link } from '@tanstack/react-router'
-import { PencilIcon, Trash2Icon } from 'lucide-react'
+import { EyeIcon, PencilIcon, Trash2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { Task, TaskFilters } from '../types'
 
 interface TaskRowActionsProps {
   task: Task
   search: TaskFilters
+  onView: (task: Task) => void
   onDelete: (task: Task) => void
 }
 
 export function TaskRowActions({
   task,
   search,
+  onView,
   onDelete,
 }: TaskRowActionsProps) {
   return (
     <div className="flex items-center justify-end gap-1">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        className="text-muted-foreground hover:text-foreground"
+        onClick={() => onView(task)}
+        aria-label={`View ${task.title}`}
+        title="View task"
+      >
+        <EyeIcon />
+      </Button>
       <Button
         variant="ghost"
         size="icon-sm"

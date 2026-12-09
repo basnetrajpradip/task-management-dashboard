@@ -5,8 +5,17 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 })
 
+const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+})
+
 export function formatDate(value: string): string {
   return dateFormatter.format(new Date(`${value}T00:00:00Z`))
+}
+
+export function formatDateTime(value: string): string {
+  return dateTimeFormatter.format(new Date(value))
 }
 
 export function todayDateString(): string {
