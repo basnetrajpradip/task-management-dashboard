@@ -4,6 +4,10 @@ A task dashboard with a browser-hosted mock API. It supports listing, searching,
 
 **Live demo:** <https://task-mgmnt-dashboard.netlify.app/tasks>
 
+## Demo
+
+[![Task Management Dashboard demo](docs/demo.gif)](https://task-mgmnt-dashboard.netlify.app/tasks)
+
 ## Stack
 
 | Area            | Choice                                                      |
