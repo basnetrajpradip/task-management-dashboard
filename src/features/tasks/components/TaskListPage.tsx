@@ -23,7 +23,10 @@ export function TaskListPage() {
         title="Tasks"
         description="Track and manage the work your team has in motion."
         actions={
-          <Button asChild className="w-full shadow-sm sm:w-auto">
+          <Button
+            asChild
+            className="w-full bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90 sm:w-auto"
+          >
             <Link to="/tasks/new" search={filters}>
               <PlusIcon />
               New task
