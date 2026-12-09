@@ -31,11 +31,17 @@ function validationErrors(error: z.ZodError): Record<string, string> {
   return errors
 }
 
-function validationResponse(error: z.ZodError): Response {
+function validationResponse(errors: Record<string, string>): Response {
   return HttpResponse.json(
-    { message: 'Validation failed', errors: validationErrors(error) },
+    { message: 'Validation failed', errors },
     { status: 422 },
   )
+}
+
+function duplicateTitleResponse(): Response {
+  return validationResponse({
+    title: 'A task with this title already exists',
+  })
 }
 
 function notFoundResponse(): Response {
@@ -139,16 +145,11 @@ export const handlers = [
     if (failure) return failure
 
     const result = taskFormSchema.safeParse(await readJson(request))
-    if (!result.success) return validationResponse(result.error)
+    if (!result.success)
+      return validationResponse(validationErrors(result.error))
 
     if (hasTaskWithTitle(result.data.title)) {
-      return HttpResponse.json(
-        {
-          message: 'Validation failed',
-          errors: { title: 'A task with this title already exists' },
-        },
-        { status: 422 },
-      )
+      return duplicateTitleResponse()
     }
 
     return HttpResponse.json(insertTask(result.data), { status: 201 })
@@ -171,16 +172,11 @@ export const handlers = [
     }
 
     const result = taskFormSchema.safeParse({ ...existing, ...patch })
-    if (!result.success) return validationResponse(result.error)
+    if (!result.success)
+      return validationResponse(validationErrors(result.error))
 
     if (hasTaskWithTitle(result.data.title, id)) {
-      return HttpResponse.json(
-        {
-          message: 'Validation failed',
-          errors: { title: 'A task with this title already exists' },
-        },
-        { status: 422 },
-      )
+      return duplicateTitleResponse()
     }
 
     const updated = replaceTask(id, result.data)
