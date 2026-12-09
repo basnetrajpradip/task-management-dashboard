@@ -1,5 +1,5 @@
-export const MOBILE_SIBLINGS = 0
-export const DESKTOP_SIBLINGS = 1
+export const MOBILE_PAGE_NUMBERS = 3
+export const DESKTOP_PAGE_NUMBERS = 5
 
 function pageRange(start: number, end: number): number[] {
   return Array.from({ length: end - start + 1 }, (_, index) => start + index)
@@ -8,31 +8,27 @@ function pageRange(start: number, end: number): number[] {
 export function pageItems(
   current: number,
   total: number,
-  siblings: number,
+  maxPageNumbers: number,
 ): Array<number | 'ellipsis'> {
-  const maxPageItems = siblings * 2 + 5
+  if (total <= maxPageNumbers) return pageRange(1, total)
 
-  if (total <= maxPageItems) return pageRange(1, total)
+  const middleCount = maxPageNumbers - 2
+  const half = Math.floor(middleCount / 2)
 
-  const leftSibling = Math.max(current - siblings, 1)
-  const rightSibling = Math.min(current + siblings, total)
-  const showLeftEllipsis = leftSibling > 2
-  const showRightEllipsis = rightSibling < total - 1
-
-  if (!showLeftEllipsis && showRightEllipsis) {
-    const leftItemCount = 3 + 2 * siblings
-    return [...pageRange(1, leftItemCount), 'ellipsis', total]
+  if (current - half <= 2) {
+    return [...pageRange(1, maxPageNumbers - 1), 'ellipsis', total]
   }
 
-  if (showLeftEllipsis && !showRightEllipsis) {
-    const rightItemCount = 3 + 2 * siblings
-    return [1, 'ellipsis', ...pageRange(total - rightItemCount + 1, total)]
+  if (current + half >= total - 1) {
+    return [1, 'ellipsis', ...pageRange(total - maxPageNumbers + 2, total)]
   }
+
+  const start = current - half
 
   return [
     1,
     'ellipsis',
-    ...pageRange(leftSibling, rightSibling),
+    ...pageRange(start, start + middleCount - 1),
     'ellipsis',
     total,
   ]

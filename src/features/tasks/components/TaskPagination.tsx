@@ -7,7 +7,11 @@ import {
 } from '@/components/ui/pagination'
 import type { TaskListMeta } from '../types'
 import { TaskPaginationButtons } from './TaskPaginationButtons'
-import { DESKTOP_SIBLINGS, MOBILE_SIBLINGS, pageItems } from './taskPagination'
+import {
+  DESKTOP_PAGE_NUMBERS,
+  MOBILE_PAGE_NUMBERS,
+  pageItems,
+} from './taskPagination'
 
 interface TaskPaginationProps {
   meta: TaskListMeta
@@ -54,7 +58,7 @@ export function TaskPagination({
             </Button>
           </PaginationItem>
           <TaskPaginationButtons
-            pages={pageItems(meta.page, meta.totalPages, MOBILE_SIBLINGS)}
+            pages={pageItems(meta.page, meta.totalPages, MOBILE_PAGE_NUMBERS)}
             currentPage={meta.page}
             disabled={disabled}
             onPageChange={onPageChange}
@@ -92,7 +96,7 @@ export function TaskPagination({
             </Button>
           </PaginationItem>
           <TaskPaginationButtons
-            pages={pageItems(meta.page, meta.totalPages, DESKTOP_SIBLINGS)}
+            pages={pageItems(meta.page, meta.totalPages, DESKTOP_PAGE_NUMBERS)}
             currentPage={meta.page}
             disabled={disabled}
             onPageChange={onPageChange}
