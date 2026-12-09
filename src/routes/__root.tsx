@@ -51,7 +51,7 @@ function RootLayout() {
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-7xl px-4 py-6 md:px-6 md:py-8 xl:px-8"
+          className="mx-auto w-full max-w-[96rem] px-4 py-6 md:px-6 md:py-8 xl:px-8"
         >
           <Outlet />
         </main>
