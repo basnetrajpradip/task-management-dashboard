@@ -2,6 +2,8 @@
 
 A task dashboard with a browser-hosted mock API. It supports listing, searching, filtering, sorting, paginating, creating, editing, viewing and deleting tasks. No backend is required.
 
+**Live demo:** <https://task-mgmnt-dashboard.netlify.app/tasks>
+
 ## Stack
 
 | Area            | Choice                                                      |
