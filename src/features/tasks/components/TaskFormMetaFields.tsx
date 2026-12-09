@@ -8,14 +8,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { TASK_ASSIGNEE_MAX_LENGTH } from '../schemas/task.schema'
 import type {
   TaskFormInput,
   TaskFormValues,
   TaskPriority,
   TaskStatus,
 } from '../types'
-
-const ASSIGNEE_MAX_LENGTH = 50
 
 const statusOptions: Array<{ value: TaskStatus; label: string }> = [
   { value: 'todo', label: 'To do' },
@@ -127,7 +126,7 @@ export function TaskFormMetaFields({ form }: TaskFormMetaFieldsProps) {
           <FieldLabel htmlFor="task-assignee">Assigned to</FieldLabel>
           <Input
             id="task-assignee"
-            maxLength={ASSIGNEE_MAX_LENGTH}
+            maxLength={TASK_ASSIGNEE_MAX_LENGTH}
             placeholder="Leave empty if unassigned"
             aria-invalid={Boolean(errors.assignedTo)}
             aria-describedby={

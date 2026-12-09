@@ -2,10 +2,11 @@ import { useWatch, type UseFormReturn } from 'react-hook-form'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import {
+  TASK_DESCRIPTION_MAX_LENGTH,
+  TASK_TITLE_MAX_LENGTH,
+} from '../schemas/task.schema'
 import type { TaskFormInput, TaskFormValues } from '../types'
-
-const TITLE_MAX_LENGTH = 100
-const DESCRIPTION_MAX_LENGTH = 500
 
 interface TaskFormDetailsFieldsProps {
   form: UseFormReturn<TaskFormInput, unknown, TaskFormValues>
@@ -22,7 +23,7 @@ export function TaskFormDetailsFields({ form }: TaskFormDetailsFieldsProps) {
         <FieldLabel htmlFor="task-title">Title</FieldLabel>
         <Input
           id="task-title"
-          maxLength={TITLE_MAX_LENGTH}
+          maxLength={TASK_TITLE_MAX_LENGTH}
           placeholder="What needs to be done?"
           aria-invalid={Boolean(errors.title)}
           aria-describedby={errors.title ? 'task-title-error' : undefined}
@@ -38,13 +39,13 @@ export function TaskFormDetailsFields({ form }: TaskFormDetailsFieldsProps) {
             id="task-description-counter"
             className="text-xs text-muted-foreground"
           >
-            {description.length}/{DESCRIPTION_MAX_LENGTH}
+            {description.length}/{TASK_DESCRIPTION_MAX_LENGTH}
           </span>
         </div>
         <Textarea
           id="task-description"
           rows={4}
-          maxLength={DESCRIPTION_MAX_LENGTH}
+          maxLength={TASK_DESCRIPTION_MAX_LENGTH}
           placeholder="Add context, links or acceptance criteria"
           aria-invalid={Boolean(errors.description)}
           aria-describedby={

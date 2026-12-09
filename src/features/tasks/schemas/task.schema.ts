@@ -1,5 +1,9 @@
 import { z } from 'zod'
 
+export const TASK_TITLE_MAX_LENGTH = 100
+export const TASK_DESCRIPTION_MAX_LENGTH = 500
+export const TASK_ASSIGNEE_MAX_LENGTH = 50
+
 export const taskStatusSchema = z.enum(['todo', 'in_progress', 'done'])
 export const taskPrioritySchema = z.enum(['low', 'medium', 'high'])
 
@@ -8,11 +12,17 @@ export const taskFormSchema = z.object({
     .string()
     .trim()
     .min(3, 'Title must be at least 3 characters')
-    .max(100, 'Title must be at most 100 characters'),
+    .max(
+      TASK_TITLE_MAX_LENGTH,
+      `Title must be at most ${TASK_TITLE_MAX_LENGTH} characters`,
+    ),
   description: z
     .string()
     .trim()
-    .max(500, 'Description must be at most 500 characters')
+    .max(
+      TASK_DESCRIPTION_MAX_LENGTH,
+      `Description must be at most ${TASK_DESCRIPTION_MAX_LENGTH} characters`,
+    )
     .default(''),
   status: taskStatusSchema,
   priority: taskPrioritySchema,
@@ -20,7 +30,10 @@ export const taskFormSchema = z.object({
   assignedTo: z
     .string()
     .trim()
-    .max(50, 'Assignee must be at most 50 characters')
+    .max(
+      TASK_ASSIGNEE_MAX_LENGTH,
+      `Assignee must be at most ${TASK_ASSIGNEE_MAX_LENGTH} characters`,
+    )
     .default(''),
 })
 

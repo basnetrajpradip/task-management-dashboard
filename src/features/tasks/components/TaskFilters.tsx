@@ -136,7 +136,7 @@ export function TaskFilters({
           </Select>
           <Select value={sortValue(filters)} onValueChange={handleSortChange}>
             <SelectTrigger
-              className="w-full bg-muted/50 sm:w-52"
+              className="col-span-2 w-full bg-muted/50 sm:w-52"
               aria-label="Sort tasks"
             >
               <SelectValue />
