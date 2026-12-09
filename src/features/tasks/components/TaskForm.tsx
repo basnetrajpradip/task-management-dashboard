@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useBlocker } from '@tanstack/react-router'
 import { AlertTriangleIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { FieldGroup } from '@/components/ui/field'
@@ -52,6 +52,7 @@ export function TaskForm({
   const { errors, isSubmitting: isFormSubmitting } = form.formState
   const isDirty = form.formState.isDirty
   const [allowNavigation, setAllowNavigation] = useState(false)
+  const hasNavigated = useRef(false)
   const pending = isSubmitting || isFormSubmitting
   const serverError = errors.root?.serverError?.message
   const blocker = useBlocker({
@@ -61,7 +62,10 @@ export function TaskForm({
   })
 
   useEffect(() => {
-    if (allowNavigation) onSaved()
+    if (!allowNavigation || hasNavigated.current) return
+
+    hasNavigated.current = true
+    onSaved()
   }, [allowNavigation, onSaved])
 
   async function handleFormSubmit(values: TaskFormValues) {
