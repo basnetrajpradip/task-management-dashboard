@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import type { ReactNode } from 'react'
-import { StatusBadge } from '@/components/common/StatusBadge'
+import { StatusBadge } from './StatusBadge'
 import {
   Table,
   TableBody,

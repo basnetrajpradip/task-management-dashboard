@@ -1,5 +1,5 @@
 import { Badge } from '@/components/ui/badge'
-import type { TaskStatus } from '@/features/tasks/types'
+import type { TaskStatus } from '../types'
 import { cn } from '@/lib/utils'
 
 const statusLabels: Record<TaskStatus, string> = {
