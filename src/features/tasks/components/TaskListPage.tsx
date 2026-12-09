@@ -18,12 +18,12 @@ export function TaskListPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader
         title="Tasks"
         description="Track and manage the work your team has in motion."
         actions={
-          <Button asChild className="w-full sm:w-auto">
+          <Button asChild className="w-full shadow-sm sm:w-auto">
             <Link to="/tasks/new" search={filters}>
               <PlusIcon />
               New task

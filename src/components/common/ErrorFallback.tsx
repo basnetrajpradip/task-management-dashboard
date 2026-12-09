@@ -23,9 +23,9 @@ export function ErrorFallback({
   return (
     <div
       role="alert"
-      className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-16 text-center"
+      className="flex flex-col items-center gap-3 rounded-2xl bg-card px-6 py-16 text-center shadow-sm ring-1 ring-foreground/5"
     >
-      <div className="flex size-10 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+      <div className="flex size-11 items-center justify-center rounded-full bg-destructive/10 text-destructive">
         <AlertTriangleIcon className="size-5" />
       </div>
       <div className="space-y-1">

@@ -33,12 +33,12 @@ export function NewTaskPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6">
       <PageHeader
         title="New task"
         description="Add the details for the work that needs to happen."
       />
-      <Card>
+      <Card className="shadow-sm ring-foreground/5">
         <CardContent>
           <TaskForm
             defaultValues={defaultValues}

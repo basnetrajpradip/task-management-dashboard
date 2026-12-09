@@ -3,12 +3,12 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 export function TaskFormSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6" aria-busy="true">
+    <div className="mx-auto w-full max-w-3xl space-y-6" aria-busy="true">
       <div className="space-y-2">
-        <Skeleton className="h-7 w-40" />
+        <Skeleton className="h-8 w-40" />
         <Skeleton className="h-4 w-64 max-w-full" />
       </div>
-      <Card>
+      <Card className="shadow-sm ring-foreground/5">
         <CardContent className="space-y-6">
           <div className="space-y-2">
             <Skeleton className="h-4 w-16" />

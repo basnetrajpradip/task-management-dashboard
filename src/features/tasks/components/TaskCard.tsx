@@ -1,6 +1,4 @@
 import { memo } from 'react'
-import { UserIcon } from 'lucide-react'
-import { StatusBadge } from './StatusBadge'
 import {
   Card,
   CardAction,
@@ -10,8 +8,11 @@ import {
 } from '@/components/ui/card'
 import type { Task } from '../types'
 import { PriorityBadge } from './PriorityBadge'
+import { StatusBadge } from './StatusBadge'
 import type { TaskRowActions } from './TaskTable'
+import { TaskAssignee } from './TaskAssignee'
 import { TaskDueDate } from './TaskDueDate'
+import { TaskStatusIcon } from './TaskStatusIcon'
 
 interface TaskCardProps {
   task: Task
@@ -27,16 +28,19 @@ export const TaskCard = memo(function TaskCard({
   return (
     <Card
       size="sm"
-      className="gap-3 hover:ring-foreground/20 motion-safe:transition-colors"
+      className="gap-3 shadow-sm ring-foreground/5 hover:ring-primary/20 motion-safe:transition-all"
       onMouseEnter={onPrefetch ? () => onPrefetch(task) : undefined}
       onFocusCapture={onPrefetch ? () => onPrefetch(task) : undefined}
     >
-      <CardHeader>
-        <CardTitle className="min-w-0 text-sm">
-          <span className="block truncate" title={task.title}>
-            {task.title}
-          </span>
-        </CardTitle>
+      <CardHeader className="gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <TaskStatusIcon status={task.status} />
+          <CardTitle className="min-w-0 pt-1 text-sm">
+            <span className="block truncate" title={task.title}>
+              {task.title}
+            </span>
+          </CardTitle>
+        </div>
         {renderActions ? <CardAction>{renderActions(task)}</CardAction> : null}
       </CardHeader>
       <CardContent className="space-y-3">
@@ -50,10 +54,7 @@ export const TaskCard = memo(function TaskCard({
           <PriorityBadge priority={task.priority} />
           <TaskDueDate task={task} />
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <UserIcon className="size-3.5" />
-          <span className="truncate">{task.assignedTo || 'Unassigned'}</span>
-        </div>
+        <TaskAssignee name={task.assignedTo} />
       </CardContent>
     </Card>
   )

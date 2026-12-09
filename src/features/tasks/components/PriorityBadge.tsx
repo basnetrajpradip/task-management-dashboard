@@ -9,10 +9,10 @@ const priorityLabels: Record<TaskPriority, string> = {
 }
 
 const priorityStyles: Record<TaskPriority, string> = {
-  low: 'border-slate-200 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200',
+  low: 'bg-slate-100 text-slate-600 ring-slate-500/10 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-400/10',
   medium:
-    'border-amber-200 bg-amber-100 text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200',
-  high: 'border-red-200 bg-red-100 text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-200',
+    'bg-amber-50 text-amber-700 ring-amber-500/15 dark:bg-amber-950 dark:text-amber-200 dark:ring-amber-400/10',
+  high: 'bg-red-50 text-red-700 ring-red-500/15 dark:bg-red-950 dark:text-red-200 dark:ring-red-400/10',
 }
 
 interface PriorityBadgeProps {
@@ -24,8 +24,13 @@ export function PriorityBadge({ priority, className }: PriorityBadgeProps) {
   return (
     <Badge
       variant="outline"
-      className={cn(priorityStyles[priority], className)}
+      className={cn(
+        'gap-1.5 border-0 py-0.5 ring-1 ring-inset',
+        priorityStyles[priority],
+        className,
+      )}
     >
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
       {priorityLabels[priority]}
     </Badge>
   )

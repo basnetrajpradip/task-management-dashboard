@@ -16,26 +16,31 @@ export function TaskRowActions({
 }: TaskRowActionsProps) {
   return (
     <div className="flex items-center justify-end gap-1">
-      <Button variant="ghost" size="sm" asChild>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        asChild
+        className="text-muted-foreground hover:text-foreground"
+      >
         <Link
           to="/tasks/$taskId/edit"
           params={{ taskId: task.id }}
           search={search}
           aria-label={`Edit ${task.title}`}
+          title="Edit task"
         >
           <PencilIcon />
-          <span className="md:hidden lg:inline">Edit</span>
         </Link>
       </Button>
       <Button
         variant="ghost"
-        size="sm"
-        className="text-destructive hover:text-destructive"
+        size="icon-sm"
+        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
         onClick={() => onDelete(task)}
         aria-label={`Delete ${task.title}`}
+        title="Delete task"
       >
         <Trash2Icon />
-        <span className="md:hidden lg:inline">Delete</span>
       </Button>
     </div>
   )

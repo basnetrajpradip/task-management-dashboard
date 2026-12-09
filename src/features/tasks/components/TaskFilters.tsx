@@ -88,65 +88,75 @@ export function TaskFilters({
   }
 
   return (
-    <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
-      <div className="w-full md:w-64">
-        <TaskSearchInput value={searchValue} onChange={onSearchChange} />
+    <div className="rounded-2xl bg-card p-3 shadow-sm ring-1 ring-foreground/5">
+      <div className="flex flex-col gap-2.5 xl:flex-row xl:items-center">
+        <div className="min-w-0 flex-1">
+          <TaskSearchInput value={searchValue} onChange={onSearchChange} />
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <Select
+            value={filters.status}
+            onValueChange={(value) =>
+              updateFilters({ status: value as StatusFilter })
+            }
+          >
+            <SelectTrigger
+              className="w-full bg-muted/50 sm:w-40"
+              aria-label="Filter by status"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {statusOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select
+            value={filters.priority}
+            onValueChange={(value) =>
+              updateFilters({ priority: value as PriorityFilter })
+            }
+          >
+            <SelectTrigger
+              className="w-full bg-muted/50 sm:w-40"
+              aria-label="Filter by priority"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {priorityOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={sortValue(filters)} onValueChange={handleSortChange}>
+            <SelectTrigger
+              className="w-full bg-muted/50 sm:w-52"
+              aria-label="Sort tasks"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {sortOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {isFiltered ? (
+            <ResetFiltersButton
+              onReset={onReset}
+              className="col-span-2 w-full justify-center sm:ml-auto sm:w-auto"
+            />
+          ) : null}
+        </div>
       </div>
-      <Select
-        value={filters.status}
-        onValueChange={(value) =>
-          updateFilters({ status: value as StatusFilter })
-        }
-      >
-        <SelectTrigger className="w-full md:w-40" aria-label="Filter by status">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {statusOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <Select
-        value={filters.priority}
-        onValueChange={(value) =>
-          updateFilters({ priority: value as PriorityFilter })
-        }
-      >
-        <SelectTrigger
-          className="w-full md:w-40"
-          aria-label="Filter by priority"
-        >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {priorityOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <Select value={sortValue(filters)} onValueChange={handleSortChange}>
-        <SelectTrigger className="w-full md:w-52" aria-label="Sort tasks">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {sortOptions.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      {isFiltered ? (
-        <ResetFiltersButton
-          onReset={onReset}
-          className="w-full md:ml-auto md:w-auto"
-        />
-      ) : null}
     </div>
   )
 }

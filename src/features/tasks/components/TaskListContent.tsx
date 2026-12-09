@@ -133,25 +133,25 @@ export function TaskListContent({
         )
       ) : null}
       {!showSkeleton && data && data.data.length > 0 ? (
-        <div className="space-y-4">
-          <div
-            aria-busy={isPlaceholderData}
-            className={cn(
-              'motion-safe:transition-opacity',
-              isPlaceholderData && 'opacity-60',
-            )}
-          >
-            <TaskList
-              tasks={data.data}
-              renderActions={renderTaskActions}
-              onPrefetch={throttledPrefetchTask}
-            />
-          </div>
-          <TaskPagination
-            meta={data.meta}
-            onPageChange={onPageChange}
-            onPrefetch={throttledPrefetchPage}
-            disabled={isPlaceholderData}
+        <div
+          aria-busy={isPlaceholderData}
+          className={cn(
+            'motion-safe:transition-opacity',
+            isPlaceholderData && 'opacity-60',
+          )}
+        >
+          <TaskList
+            tasks={data.data}
+            renderActions={renderTaskActions}
+            onPrefetch={throttledPrefetchTask}
+            footer={
+              <TaskPagination
+                meta={data.meta}
+                onPageChange={onPageChange}
+                onPrefetch={throttledPrefetchPage}
+                disabled={isPlaceholderData}
+              />
+            }
           />
         </div>
       ) : null}

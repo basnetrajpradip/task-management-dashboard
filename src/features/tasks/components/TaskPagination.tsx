@@ -47,8 +47,8 @@ export function TaskPagination({
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm text-muted-foreground">
-        Showing {start}-{end} of {meta.total}
+      <p className="text-xs text-muted-foreground sm:text-sm">
+        Showing {start}-{end} of {meta.total} tasks
       </p>
       {meta.totalPages > 1 ? (
         <Pagination className="mx-0 w-auto justify-start sm:justify-end">

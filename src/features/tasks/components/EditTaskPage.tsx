@@ -26,12 +26,12 @@ export function EditTaskPage({ taskId }: EditTaskPageProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6">
       <PageHeader
         title="Edit task"
         description="Update the details and save your changes."
       />
-      <Card>
+      <Card className="shadow-sm ring-foreground/5">
         <CardContent>
           <TaskForm
             defaultValues={task}

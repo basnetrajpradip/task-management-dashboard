@@ -1,6 +1,5 @@
 import { memo } from 'react'
 import type { ReactNode } from 'react'
-import { StatusBadge } from './StatusBadge'
 import {
   Table,
   TableBody,
@@ -11,7 +10,10 @@ import {
 } from '@/components/ui/table'
 import type { Task } from '../types'
 import { PriorityBadge } from './PriorityBadge'
+import { StatusBadge } from './StatusBadge'
+import { TaskAssignee } from './TaskAssignee'
 import { TaskDueDate } from './TaskDueDate'
+import { TaskStatusIcon } from './TaskStatusIcon'
 
 export type TaskRowActions = (task: Task) => ReactNode
 
@@ -34,33 +36,42 @@ const TaskTableRow = memo(function TaskTableRow({
 }: TaskTableRowProps) {
   return (
     <TableRow
+      className="border-border/60 hover:bg-muted/40"
       onMouseEnter={onPrefetch ? () => onPrefetch(task) : undefined}
       onFocusCapture={onPrefetch ? () => onPrefetch(task) : undefined}
     >
-      <TableCell className="max-w-44 px-3 whitespace-normal lg:max-w-72 xl:max-w-80">
-        <span className="block truncate font-medium" title={task.title}>
-          {task.title}
-        </span>
-        {task.description ? (
-          <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-            {task.description}
-          </span>
-        ) : null}
+      <TableCell className="max-w-44 px-4 py-3.5 whitespace-normal lg:max-w-72 xl:max-w-80">
+        <div className="flex min-w-0 items-center gap-3">
+          <TaskStatusIcon status={task.status} />
+          <div className="min-w-0">
+            <span
+              className="block truncate font-medium text-foreground"
+              title={task.title}
+            >
+              {task.title}
+            </span>
+            {task.description ? (
+              <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                {task.description}
+              </span>
+            ) : null}
+          </div>
+        </div>
       </TableCell>
-      <TableCell className="px-3">
+      <TableCell className="px-4">
         <StatusBadge status={task.status} />
       </TableCell>
-      <TableCell className="px-3">
+      <TableCell className="px-4">
         <PriorityBadge priority={task.priority} />
       </TableCell>
-      <TableCell className="px-3">
+      <TableCell className="px-4">
         <TaskDueDate task={task} />
       </TableCell>
-      <TableCell className="hidden px-3 text-muted-foreground lg:table-cell">
-        {task.assignedTo || 'Unassigned'}
+      <TableCell className="hidden px-4 xl:table-cell">
+        <TaskAssignee name={task.assignedTo} />
       </TableCell>
       {renderActions ? (
-        <TableCell className="px-3 text-right">{renderActions(task)}</TableCell>
+        <TableCell className="px-4 text-right">{renderActions(task)}</TableCell>
       ) : null}
     </TableRow>
   )
@@ -73,15 +84,27 @@ export function TaskTable({
 }: TaskTableProps) {
   return (
     <Table aria-label="Tasks">
-      <TableHeader>
-        <TableRow>
-          <TableHead className="px-3">Task</TableHead>
-          <TableHead className="px-3">Status</TableHead>
-          <TableHead className="px-3">Priority</TableHead>
-          <TableHead className="px-3">Due date</TableHead>
-          <TableHead className="hidden px-3 lg:table-cell">Assignee</TableHead>
+      <TableHeader className="bg-muted/40">
+        <TableRow className="border-border/60 hover:bg-transparent">
+          <TableHead className="h-11 px-4 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+            Task
+          </TableHead>
+          <TableHead className="h-11 px-4 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+            Status
+          </TableHead>
+          <TableHead className="h-11 px-4 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+            Priority
+          </TableHead>
+          <TableHead className="h-11 px-4 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+            Due date
+          </TableHead>
+          <TableHead className="hidden h-11 px-4 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase xl:table-cell">
+            Assignee
+          </TableHead>
           {renderActions ? (
-            <TableHead className="px-3 text-right">Actions</TableHead>
+            <TableHead className="h-11 px-4 text-right text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+              Actions
+            </TableHead>
           ) : null}
         </TableRow>
       </TableHeader>
