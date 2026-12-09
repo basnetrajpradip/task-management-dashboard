@@ -1,11 +1,8 @@
 import { useState } from 'react'
-import {
-  Link,
-  Outlet,
-  createRootRouteWithContext,
-} from '@tanstack/react-router'
-import { CheckCheckIcon, MenuIcon } from 'lucide-react'
+import { Outlet, createRootRouteWithContext } from '@tanstack/react-router'
+import { MenuIcon } from 'lucide-react'
 import { BackToTopButton } from '@/components/common/BackToTopButton'
+import { AppBrand } from '@/components/layout/AppBrand'
 import { AppSidebar } from '@/components/layout/AppSidebar'
 import { MobileSidebar } from '@/components/layout/MobileSidebar'
 import { Button } from '@/components/ui/button'
@@ -45,17 +42,7 @@ function RootLayout() {
           >
             <MenuIcon />
           </Button>
-          <Link
-            to="/tasks"
-            className="flex items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <CheckCheckIcon className="size-4" />
-            </span>
-            <span className="text-sm font-semibold tracking-tight">
-              Taskflow
-            </span>
-          </Link>
+          <AppBrand />
           <span className="ml-auto flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-orange-500 text-xs font-semibold text-teal-950 ring-2 ring-background">
             AM
           </span>

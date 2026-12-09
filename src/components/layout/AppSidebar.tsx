@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import {
-  CheckCheckIcon,
   CircleCheckIcon,
   CircleDashedIcon,
   ListTodoIcon,
@@ -13,6 +12,7 @@ import { Button } from '@/components/ui/button'
 import { taskSearchDefaults } from '@/features/tasks/schemas/task.schema'
 import type { TaskFilters, TaskStatus } from '@/features/tasks/types'
 import { cn } from '@/lib/utils'
+import { AppBrand } from './AppBrand'
 
 const statusViews: Array<{
   status: TaskStatus
@@ -125,23 +125,7 @@ export function AppSidebar({
       )}
     >
       <div className="flex h-20 items-center gap-3 px-5">
-        <Link
-          to="/tasks"
-          onClick={onNavigate}
-          className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-none"
-        >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-lg shadow-black/20">
-            <CheckCheckIcon className="size-5" />
-          </span>
-          <span className="min-w-0">
-            <span className="block truncate text-[15px] font-semibold tracking-tight text-white">
-              Taskflow
-            </span>
-            <span className="block truncate text-[11px] font-medium tracking-wide text-sidebar-foreground/45">
-              Admin workspace
-            </span>
-          </span>
-        </Link>
+        <AppBrand onNavigate={onNavigate} />
         {onClose ? (
           <Button
             type="button"
@@ -213,7 +197,7 @@ export function AppSidebar({
               Alex Morgan
             </p>
             <p className="truncate text-[11px] text-sidebar-foreground/45">
-              alex@taskflow.app
+              alex.morgan@example.com
             </p>
           </div>
         </div>
