@@ -8,23 +8,26 @@ export function useTaskSearchInput() {
   const { filters, updateFilters } = useTaskFilters()
   const [value, setValue] = useState(filters.q)
   const debouncedValue = useDebouncedValue(value, SEARCH_DEBOUNCE_MS)
-  const lastUrlQuery = useRef(filters.q)
+  const lastSyncedQuery = useRef(filters.q)
 
   useEffect(() => {
-    if (filters.q !== lastUrlQuery.current) {
-      lastUrlQuery.current = filters.q
+    const query = debouncedValue.trim()
+    const urlChanged = filters.q !== lastSyncedQuery.current
+
+    // Adopt URL changes first so a stale debounced value cannot overwrite
+    // back/forward navigation or a filter reset.
+    if (urlChanged) {
+      lastSyncedQuery.current = filters.q
       setValue((current) =>
         current.trim() === filters.q ? current : filters.q,
       )
       return
     }
 
-    if (debouncedValue !== value) return
+    const inputSettled = debouncedValue === value
+    if (!inputSettled || query === filters.q) return
 
-    const query = debouncedValue.trim()
-    if (query === filters.q) return
-
-    lastUrlQuery.current = query
+    lastSyncedQuery.current = query
     updateFilters({ q: query }, { replace: true })
   }, [debouncedValue, filters.q, updateFilters, value])
 
