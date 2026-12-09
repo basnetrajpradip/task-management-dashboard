@@ -52,22 +52,10 @@ export function TaskForm({
   const { errors, isSubmitting: isFormSubmitting } = form.formState
   const isDirty = form.formState.isDirty
   const [allowNavigation, setAllowNavigation] = useState(false)
-  const [focusBeforeBlock, setFocusBeforeBlock] = useState<HTMLElement | null>(
-    null,
-  )
   const pending = isSubmitting || isFormSubmitting
   const serverError = errors.root?.serverError?.message
   const blocker = useBlocker({
-    shouldBlockFn: () => {
-      if (!form.formState.isDirty || allowNavigation) return false
-
-      const activeElement = document.activeElement
-      setFocusBeforeBlock(
-        activeElement instanceof HTMLElement ? activeElement : null,
-      )
-
-      return true
-    },
+    shouldBlockFn: () => form.formState.isDirty && !allowNavigation,
     withResolver: true,
     enableBeforeUnload: isDirty && !allowNavigation,
   })
@@ -133,7 +121,6 @@ export function TaskForm({
       {blocker.status === 'blocked' ? (
         <DiscardChangesDialog
           open
-          focusTarget={focusBeforeBlock}
           onClose={blocker.reset}
           onDiscard={blocker.proceed}
         />

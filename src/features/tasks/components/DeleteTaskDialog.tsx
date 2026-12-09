@@ -1,9 +1,9 @@
 import { Loader2Icon } from 'lucide-react'
+import { FocusRestoringAlertDialogContent } from '@/components/common/FocusRestoringAlertDialogContent'
 import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
-  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
@@ -14,7 +14,6 @@ import type { Task } from '../types'
 interface DeleteTaskDialogProps {
   task: Task | null
   isPending: boolean
-  focusTarget?: HTMLElement | null
   onOpenChange: (open: boolean) => void
   onConfirm: () => void
 }
@@ -22,7 +21,6 @@ interface DeleteTaskDialogProps {
 export function DeleteTaskDialog({
   task,
   isPending,
-  focusTarget,
   onOpenChange,
   onConfirm,
 }: DeleteTaskDialogProps) {
@@ -33,14 +31,7 @@ export function DeleteTaskDialog({
         if (!open && !isPending) onOpenChange(open)
       }}
     >
-      <AlertDialogContent
-        onCloseAutoFocus={(event) => {
-          if (!focusTarget?.isConnected) return
-
-          event.preventDefault()
-          focusTarget.focus()
-        }}
-      >
+      <FocusRestoringAlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Delete task?</AlertDialogTitle>
           <AlertDialogDescription>
@@ -64,7 +55,7 @@ export function DeleteTaskDialog({
             {isPending ? 'Deleting...' : 'Delete task'}
           </AlertDialogAction>
         </AlertDialogFooter>
-      </AlertDialogContent>
+      </FocusRestoringAlertDialogContent>
     </AlertDialog>
   )
 }

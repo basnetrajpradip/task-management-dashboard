@@ -1,8 +1,8 @@
+import { FocusRestoringAlertDialogContent } from '@/components/common/FocusRestoringAlertDialogContent'
 import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
-  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
@@ -11,14 +11,12 @@ import {
 
 interface DiscardChangesDialogProps {
   open: boolean
-  focusTarget?: HTMLElement | null
   onClose: () => void
   onDiscard: () => void
 }
 
 export function DiscardChangesDialog({
   open,
-  focusTarget,
   onClose,
   onDiscard,
 }: DiscardChangesDialogProps) {
@@ -29,14 +27,7 @@ export function DiscardChangesDialog({
         if (!nextOpen) onClose()
       }}
     >
-      <AlertDialogContent
-        onCloseAutoFocus={(event) => {
-          if (!focusTarget?.isConnected) return
-
-          event.preventDefault()
-          focusTarget.focus()
-        }}
-      >
+      <FocusRestoringAlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Discard unsaved changes?</AlertDialogTitle>
           <AlertDialogDescription>
@@ -50,7 +41,7 @@ export function DiscardChangesDialog({
             Discard changes
           </AlertDialogAction>
         </AlertDialogFooter>
-      </AlertDialogContent>
+      </FocusRestoringAlertDialogContent>
     </AlertDialog>
   )
 }
