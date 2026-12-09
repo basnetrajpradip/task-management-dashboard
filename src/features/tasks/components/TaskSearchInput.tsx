@@ -19,7 +19,7 @@ export function TaskSearchInput({ value, onChange }: TaskSearchInputProps) {
         onChange={(event) => onChange(event.target.value)}
         placeholder="Search tasks by title..."
         aria-label="Search tasks by title"
-        className="h-11 border-transparent bg-muted/50 pl-9 focus-visible:border-ring focus-visible:bg-background"
+        className="h-11 bg-muted/50 pl-9 focus-visible:bg-background"
       />
     </div>
   )
