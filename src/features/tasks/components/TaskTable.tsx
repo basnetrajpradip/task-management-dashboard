@@ -1,5 +1,4 @@
 import { memo } from 'react'
-import type { ReactNode } from 'react'
 import {
   Table,
   TableBody,
@@ -8,14 +7,12 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import type { Task } from '../types'
+import type { Task, TaskRowActions } from '../types'
 import { PriorityBadge } from './PriorityBadge'
 import { StatusBadge } from './StatusBadge'
 import { TaskAssignee } from './TaskAssignee'
 import { TaskDueDate } from './TaskDueDate'
 import { TaskStatusIcon } from './TaskStatusIcon'
-
-export type TaskRowActions = (task: Task) => ReactNode
 
 interface TaskTableProps {
   tasks: Task[]

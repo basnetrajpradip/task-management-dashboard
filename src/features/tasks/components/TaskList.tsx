@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { Card } from '@/components/ui/card'
-import type { Task } from '../types'
+import type { Task, TaskRowActions } from '../types'
 import { TaskCard } from './TaskCard'
-import { TaskTable, type TaskRowActions } from './TaskTable'
+import { TaskTable } from './TaskTable'
 
 interface TaskListProps {
   tasks: Task[]

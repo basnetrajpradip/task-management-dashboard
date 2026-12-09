@@ -6,10 +6,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import type { Task } from '../types'
+import type { Task, TaskRowActions } from '../types'
 import { PriorityBadge } from './PriorityBadge'
 import { StatusBadge } from './StatusBadge'
-import type { TaskRowActions } from './TaskTable'
 import { TaskAssignee } from './TaskAssignee'
 import { TaskDueDate } from './TaskDueDate'
 import { TaskStatusIcon } from './TaskStatusIcon'

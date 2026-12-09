@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { z } from 'zod'
 import type {
   taskFormSchema,
@@ -13,6 +14,7 @@ export type TaskPriority = z.infer<typeof taskPrioritySchema>
 export type TaskFormValues = z.infer<typeof taskFormSchema>
 export type TaskFormInput = z.input<typeof taskFormSchema>
 export type TaskFilters = z.infer<typeof taskSearchSchema>
+export type TaskRowActions = (task: Task) => ReactNode
 
 export interface TaskListMeta {
   total: number
